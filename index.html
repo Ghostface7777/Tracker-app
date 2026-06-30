@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0b">
+<title>Challenge — Tahirou</title>
+
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-eyebrow">Challenge annuel</div>
+    <h1 id="month-title">JUILLET</h1>
+    <div class="header-sub"> discipline & progression</div>
+  </header>
+
+  <!-- NAVIGATION MOIS -->
+  <div class="month-nav">
+    <button class="nav-btn" id="prev-month" onclick="changeMonth(-1)">←</button>
+    <div class="month-current" id="month-label">Juillet 2026</div>
+    <button class="nav-btn" id="next-month" onclick="changeMonth(1)">→</button>
+  </div>
+
+  <!-- STREAK HERO -->
+  <div class="streak-hero">
+    <span class="streak-flame" id="streak-flame">🔥</span>
+    <div class="streak-number" id="stat-streak">0</div>
+    <div class="streak-label">Jours de série (piliers)</div>
+    <div class="streak-sub" id="streak-sub">—</div>
+  </div>
+
+  <!-- STATS MINI -->
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="stat-number" id="stat-days">0</div>
+      <div class="stat-label">Jours parfaits</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number" id="stat-score">0%</div>
+      <div class="stat-label">Score pondéré</div>
+    </div>
+  </div>
+
+  <!-- PROGRESSION -->
+  <div class="progress-block">
+    <div class="progress-labels">
+      <span id="prog-label">Jour 1 / 31</span>
+      <strong id="prog-success">0 réussis</strong>
+    </div>
+    <div class="bar-track">
+      <div class="bar-fill" id="prog-bar" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- ALERT -->
+  <div class="alert-banner" id="alert-banner"></div>
+
+  <div class="sep"></div>
+
+  <!-- PILIERS (rempli par JS) -->
+  <div class="habits-section">
+    <div class="section-header">
+      <span class="section-title pillar">◆ Piliers du jour</span>
+      <span class="count-badge" id="pillar-count">0/4</span>
+    </div>
+    <div id="pillars-container"></div>
+  </div>
+
+  <!-- BONUS (rempli par JS) -->
+  <div class="habits-section">
+    <div class="section-header">
+      <span class="section-title">○ Bonus</span>
+      <span class="count-badge" id="secondary-count">0/4</span>
+    </div>
+    <div id="secondary-container"></div>
+  </div>
+
+  <!-- MESSAGE CONTEXTUEL -->
+  <div class="context-message" id="context-msg">—</div>
+
+  <!-- ACTIONS -->
+  <button class="btn-validate" onclick="saveDay()">✓ Valider ma journée</button>
+  <button class="btn-reset" onclick="resetDay()">↺ effacer aujourd'hui</button>
+
+  <div class="sep"></div>
+
+  <!-- CALENDRIER -->
+  <div class="calendar-section">
+    <span class="section-title">Calendrier du mois</span>
+    <div class="day-grid" id="day-grid"></div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--accent);border-color:var(--accent)"></div>8/8 parfait</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#1e2e04;border-color:#5a7a10"></div>4 piliers OK</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#171f00;border-color:#3a5000"></div>Partiel</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#180606;border-color:#4a1010"></div>0/8 échec</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--surface);border-color:var(--border)"></div>Non validé</div>
+      <div class="legend-item"><div class="legend-dot" style="border-color:var(--accent2)"></div>Aujourd'hui</div>
+    </div>
+  </div>
+
+  <!-- EXPORT -->
+  <button class="export-link" onclick="exportJSON()">↓ exporter données JSON</button>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('service-worker.js')
+      .then(() => console.log('Service worker activé'))
+      .catch((err) => console.log('Erreur service worker:', err));
+  });
+}
+</script>
+</body>
+</html>
